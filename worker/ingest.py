@@ -69,4 +69,4 @@ def process_s3_key(key):
         log.exception('Ingestion failed for key %s',key)
         with connection() as conn:
             conn.execute("UPDATE documents SET status='failed' WHERE id=%s",(doc['id'],))
-        raisef
+        raise
